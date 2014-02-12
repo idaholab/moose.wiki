@@ -32,7 +32,7 @@ int junkFunction()
   // space around assignment operator
   int foo = 5;
 }
-```
+
 // Constructor
 SomeClass::SomeClass() : //space before colon
     // four spaces for initialization list
@@ -41,6 +41,7 @@ SomeClass::SomeClass() : //space before colon
 {  // Empty functions should still have curly braces on separate lines
 }
 } // namespace Moose
+```
 
 ### Variable Initialization
 When creating a new variable use these patterns:
