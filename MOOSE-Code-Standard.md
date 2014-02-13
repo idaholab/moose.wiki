@@ -10,7 +10,7 @@ Header and source file names must match the name of the class that the files def
 ### Capitalization
 * `ClassName` Class names utilize camel case, note the .h and .C filenames must match the class name.
 * `methodName()` Method and function names utilize camel case with the leading letter lower case.
-* `_member_variable` Member variables begin with underscore and are all lower case and use underscore between words.  
+* ```C++ bool _member_variable``` Member variables begin with underscore and are all lower case and use underscore between words.  
 * `local_variable` Local variables are lowercase, begin with a letter, and use underscore between words
 
 ### Spacing
