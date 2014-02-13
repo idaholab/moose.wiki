@@ -117,13 +117,6 @@ class MyClass:
 ```
 
 
-### Automatic Code Formatting
-[Astyle](http://astyle.sourceforge.net/) will automatically format your ''nasty looking code'' into a thing of beauty that approximates some of the coding standard requirements. Under the '''bash''' shell I created an alias for '''astyle''' that does the right thing:
-
-```
-alias astyle="astyle --style=ansi -s2 --pad=oper --break-blocks --unpad=paren"
-```
-
 ### Code Commandments
  * Thou shall prefer references instead of pointers whenever possible (i.e. this object lives for a shorter period of time than the object it needs to refer to does)
  * Methods shall return pointers to objects if said objects are stored as pointers and references if said objects are stored as references
