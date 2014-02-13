@@ -21,7 +21,7 @@ namespace Moose
 
 int junkFunction()
 {
-  //two spaces!
+  // two spaces!
   if (name == "moose")
   {
     // two spaces!
@@ -34,7 +34,7 @@ int junkFunction()
 }
 
 // Constructor
-SomeClass::SomeClass() : //space before colon
+SomeClass::SomeClass() : // space before colon
     // four spaces for initialization list
     member_a(2),
     member_b(3)
@@ -67,14 +67,13 @@ class Something;
 All non-system includes should use quotes.  There is a space between `include` and the filename.
 ```C++
 #include "LocalInclude.h"
-#include "libmesh_include.h"
-#include "StromaInclude.h"
+#include "libmesh/libmesh_include.h"
 
 #include <system_library>
 ```
 
 ### Documentation
-Try to document as much as possible. We suggest using the [http://doxymacs.sourceforge.net/ Doxymacs] plugin to help with documenting.  Just put the .el's from the no-autoconf into your load-path and then add the hooks to load doxymacs-mode.  I'm just using `C-c d f` before a function/class to auto generate a comment template like so:
+Try to document as much as possible. We suggest using the [http://doxymacs.sourceforge.net/ Doxymacs] plugin to help with documenting.  Just put the .el files from the no-autoconf into your load-path and then add the hooks to load doxymacs-mode.  I'm just using `C-c d f` before a function/class to auto generate a comment template like so:
 ```C++
 /** 
  * The Kernel class is responsible for calculating the residuals for various
