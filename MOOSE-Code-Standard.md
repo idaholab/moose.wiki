@@ -73,7 +73,7 @@ All non-system includes should use quotes.  There is a space between `include` a
 ```
 
 ### Documentation
-Try to document as much as possible. We suggest using the [http://doxymacs.sourceforge.net/ Doxymacs] plugin to help with documenting.  Just put the .el files from the no-autoconf into your load-path and then add the hooks to load doxymacs-mode.  I'm just using `C-c d f` before a function/class to auto generate a comment template like so:
+Try to document as much as possible. We suggest using the [Doxymacs](http://doxymacs.sourceforge.net) plugin to help with documenting.  Just put the .el files from the no-autoconf into your load-path and then add the hooks to load doxymacs-mode.  I'm just using `C-c d f` before a function/class to auto generate a comment template like so:
 ```C++
 /** 
  * The Kernel class is responsible for calculating the residuals for various
@@ -118,7 +118,7 @@ class MyClass:
 
 
 ### Automatic Code Formatting
-[http://astyle.sourceforge.net/ Astyle] will automatically format your ''nasty looking code'' into a thing of beauty that approximates some of the coding standard requirements. Under the '''bash''' shell I created an alias for '''astyle''' that does the right thing:
+[Astyle](http://astyle.sourceforge.net/) will automatically format your ''nasty looking code'' into a thing of beauty that approximates some of the coding standard requirements. Under the '''bash''' shell I created an alias for '''astyle''' that does the right thing:
 
 ```
 alias astyle="astyle --style=ansi -s2 --pad=oper --break-blocks --unpad=paren"
