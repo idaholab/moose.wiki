@@ -60,7 +60,7 @@ MOOSE currently does not allow any trailing whitespace or tabs in the repository
 ### Includes
 Firstly, only include things that are absolutely necessary in header files.  Please use forward declarations when you can:
 ```C++
-//Forward declarations
+// Forward declarations
 class Something;
 ```
 
