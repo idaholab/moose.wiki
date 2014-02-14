@@ -46,6 +46,74 @@ and `NodalPostprocessors` when a variable name is expected.
 
 
 ## MooseEnum
+`MooseEnum` is a class designed to be a "smart" replacement for the
+C++ `enum` type. `MooseEnums` are intended for use anywhere in a input
+file where your parameter has some fixed number of options. By using a
+`MooseEnum` in your MOOSE object, your options will be propertly read
+from the input file and checked against a master list of valid
+options. In addition, pick-lists will be automatically displayed when
+using Peacock. Note: MooseEnum is case-preserving, but not
+case-sensitive.
+
+An example of declaring and immediately using a `MooseEnum` in a
+`validParams()` function is given below:
+```C++
+#include "MooseEnum.h"
+
+template<>
+InputParameters validParams<MyObject>()
+{
+  // Create a list of options (comma separated list of options
+  // in a single string), and optionally supply a default option
+  // as the second argument in the constructor
+  MooseEnum myOptions("Option1, Option2, Option3, ...OptionN", "Option1");
+
+  InputParameters params = validParams<ParentObject>();
+  params.addParam<MooseEnum>("myProperty",  myOptions, "A property used in my calculation");
+
+  return params;
+}
+```
+
+You can extract a MooseEnum parameter like any other type, and it can
+be reassigned.  The assignment will throw an error if the assigned
+string is not valid for the MooseEnum (as defined in its constructor).
+```C++
+MooseEnum foo = getParam<MooseEnum>("myProperty");
+foo = "Option2";
+```
+
+The MooseEnum can be compared to string literals:
+```C++
+if (foo == "Option1")
+{
+  // Do something with "Option1"
+}
+```
+
+Or used in a switch statement (by default, the enumeration numbering starts at 1):
+```C++
+MooseEnum test("first, second, third", "first");
+
+switch (test)
+{
+case 1:
+  // do something with "first"
+  break;
+
+case 2:
+  // do something with "second"
+  break;
+
+case 3:
+  // do something with "third"
+  break;
+
+default:
+  mooseError("Unhandled enumeration!");
+}
+```
+
 ## MooseSetup
 ## Coupling
 ## AuxKernels
