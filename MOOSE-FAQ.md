@@ -2,7 +2,7 @@
 * [String-Derived Types](#string_derived_types)
 * [MooseEnum](#moose_enum)
 * [Moose Setup](#moose_setup)
-* Coupling
+* [Coupling to an Arbitrary Number of Variables](#coupling)
 * AuxKernels
 * BoundaryConditions
 * Functions
@@ -244,7 +244,70 @@ responsible for building the following pieces of software yourself:
 * [libMesh](https://github.com/libMesh/libmesh)
 
 
-### Coupling
+<a name="coupling"></a>
+### Coupling To an Arbitrary Number of Variables
+The trick here is to do "vector coupling".  What this means is
+coupling to an arbitrary number of variables simultaneously.
+
+How do you do such a thing?  The input file syntax is as follows:
+```
+[AuxKernels]
+  [./]
+    type = SummingAux
+    variable = the_sum
+    coupled_vars = 'var1 some_other_var var25'
+  [../]
+[]
+```
+
+That will couple `var1`, `some_other_var` and `var25` into `SummingAux` as
+`coupled_vars`.  Note: `coupled_vars` is the name of the coupling
+parameter that you added using `params.addCoupledVar()` like usual.
+
+Now... how do you get out the value of each one?  This requires some
+slightly more advanced C++ code involving pointers.  In your class you
+do this:
+
+In your header file:
+```C++
+class SummingAux : public AuxKernel
+{
+private:
+  std::vector<VariableValue *> _vals;
+  std::vector<VariableGradient *> _grad_vals;
+...
+};
+```
+
+In your source file:
+```C++
+SummingAux::SummingAux(const std::string & name, InputParameters parameters)
+  : AuxKernel(name, parameters)
+{
+  int n = coupledComponents("coupled_vars");
+
+  _vals.resize(n);
+  _grad_vals.resize(n);
+
+  for (unsigned int i=0; i<_vals.size(); ++i)
+  {
+    _vals[i] = &coupledValue("coupled_vars", i);
+    _grad_vals[i] = &coupledGradient("coupled_vars", i);
+  }
+}
+```
+
+What this is doing is filling up vectors of `VariableValue` and
+`VariableGradient` pointers.  You can then loop over them as follows:
+```C++
+for (unsigned int i=0; i<_vals.size(); ++i)
+  the_sum += (*_vals[i])[_qp]
+```
+Or whatever your particular application requires.  The trick is that
+you have to dereference the pointers in the vectors (that's the
+`(*_vals[i])` part) and then index by `_qp` like you normally do for a
+coupled variable.
+
 ### AuxKernels
 ### BoundaryConditions
 ### Functions
