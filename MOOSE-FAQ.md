@@ -136,28 +136,30 @@ default:
 
 <a name="moose_setup"></a>
 ### Moose Setup
+In this section, commands which are to be typed into the shell are
+preceded by a dollar sign `$`, to represent the shell prompt.
 
 <b>Building MOOSE</b>
 First, make sure you have the latest version of the repository. MOOSE is constantly being updated. Update your local repository:
-```
-cd ~/projects/trunk
-svn up
+```Shell
+$ cd ~/projects/trunk
+$ svn up
 ```
 
 If you are receiving errors during the building of MOOSE or your
 application, there is a possibility that libMesh is not compiled
 correctly.  To verify libMesh is not the issue, first make sure you
 are up to date, and then try rebuilding it:
-```
-cd ~/projects/trunk
-svn up
-cd ~/projects/trunk/libmesh
-./build_libmesh_moose.sh
+```Shell
+$ cd ~/projects/trunk
+$ svn up
+$ cd ~/projects/trunk/libmesh
+$ ./build_libmesh_moose.sh
 ```
 
 During the configure stage, verify you can find status messages
 similar to the following somewhere in the output:
-```
+```Shell
 ---------------------------------------------
 ----- Configuring for optional packages -----
 ---------------------------------------------
@@ -172,52 +174,53 @@ PETSc, then please scroll down to the <b>Environment</b> section
 below, and verify that your environment is correct.
 Building libMesh may take a few minutes. Once it is complete, navigate to
 your application and run make there:
-```
-cd ~/projects/trunk/<your_application>
-make -j4
+```Shell
+$ cd ~/projects/trunk/<your_application>
+$ make -j4
 ```
 
 If there is an error during the building of your application, running
 the `run_tests` script in each directory your application depends on
 is a good way to isolate issues.  For MOOSE, for example, there is a
 separate location where tests are run from:
-```
-cd ~/projects/moose_test
-make -j4
-./run_tests -j4
+```Shell
+$ cd ~/projects/moose_test
+$ make -j4
+$ ./run_tests -j4
 ```
 
 
 <b>Environment</b>
-If something in your environment is not set correctly, check that the following environment variables are set.
+If something in your environment is not set correctly, check that the
+following environment variables are set.
 
-Verify that PETSc is indeed installed in $PETSC_DIR:
-```
-echo $PETSC_DIR
+1. Verify that PETSc is indeed installed in $PETSC_DIR:
+```Shell
+$ echo $PETSC_DIR
 /opt/packages/petsc/petsc-3.1-p8/gnu-opt
 ```
 
-Verify that MPICH is installed:
-```
-echo $MPI_HOME
+1. Verify that MPICH is installed:
+```Shell
+$ echo $MPI_HOME
 /opt/packages/mpich2/mpich2-1.4.1p1/gnu-opt
 ```
 
-Verify that we will actually be using said MPI installation:
-```
-which mpicc
+1. Verify that we will actually be using said MPI installation:
+```Shell
+$ which mpicc
 /opt/packages/mpich2/mpich2-1.4.1p1/gnu-opt/bin/mpicc
 ```
 
-Verify libMesh will be using mpicc during the build:
-```
-echo $CC
+1. Verify libMesh will be using mpicc during the build:
+```Shell
+$ echo $CC
 mpicc
 ```
 
-Verify that gfortran is in your PATH:
-```
-which gfortran
+1. Verify that gfortran is in your PATH:
+```Shell
+$ which gfortran
 /usr/bin/gfortran
 ```
 
