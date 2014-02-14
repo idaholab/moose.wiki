@@ -10,7 +10,7 @@ Header and source file names must match the name of the class that the files def
 ### Capitalization
 * `ClassName` Class names utilize camel case, note the .h and .C filenames must match the class name.
 * `methodName()` Method and function names utilize camel case with the leading letter lower case.
-* `_member_variable` Member variables begin with underscore and are all lower case and use underscore between words.  
+* `_member_variable` Member variables begin with underscore and are all lower case and use underscore between words.
 * `local_variable` Local variables are lowercase, begin with a letter, and use underscore between words
 
 ### Spacing
@@ -76,18 +76,18 @@ All non-system includes should use quotes.  There is a space between `include` a
 ### Documentation
 Try to document as much as possible. We suggest using the [Doxymacs](http://doxymacs.sourceforge.net) plugin to help with documenting.  Just put the .el files from the no-autoconf into your load-path and then add the hooks to load doxymacs-mode.  I'm just using `C-c d f` before a function/class to auto generate a comment template like so:
 ```C++
-/** 
+/**
  * The Kernel class is responsible for calculating the residuals for various
  * physics.
- * 
+ *
  */
 class Kernel
 {
 public:
-  /** 
+  /**
    * This constructor should be used most often.  It initializes all internal
    * references needed for residual computation.
-   * 
+   *
    * @param system The system this variable is in
    * @param var_name The variable this Kernel is going to compute a residual for.
    */
