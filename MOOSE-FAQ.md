@@ -6,7 +6,7 @@
 * [AuxKernel Restrictions](#auxkernels)
 * [Boundary Conditions](#boundary_conditions)
 * [Functions](#functions)
-* UserObjects
+* [UserObjects](#user_objects)
 * Preconditioning
 * Restart
 * Misc
@@ -407,7 +407,146 @@ library called FunctionParser that is distributed with libMesh.  For
 more information, see the FunctionParser [website](http://warp.povusers.org/FunctionParser).
 
 
+
+<a name="user_objects"></a>
 ### UserObjects
+
+This is still a new system - and we haven't done documentation for it
+yet because it's been in quite a bit of flux.  I still expect at least
+one significant API change for this system (having to do with
+restart)... BUT it has stabilized enough that I think it's useful.
+
+For now, the best documentation is in the tests and in the `UserObjects`
+that are in MOOSE.  But here's a quick synopsis:
+
+You could think of a `UserObject` as a generalization of Postprocessors.
+Indeed... if you look at Doxygen you will see that Postprocessors
+_are_ `UserObjects` and `UserObjects` can be used
+as Postprocessors!
+
+What's the difference then?
+
+Postprocessors compute <i>one</i> scalar value. `UserObjects`, on the
+other hand, can compute whatever they want and provide whatever kind
+of interface they want to provide so other MOOSE objects can get
+access to what they computed.
+
+Just like Postprocessors, there are 4 "kinds" of `UserObjects`: Nodal, Elemental,
+Side and General (which correspond to the 4 base classes for
+`UserObjects`).  When you create a `UserObject` you <i>must</i> override some
+functions:
+
+```C++
+virtual void initialize() = 0
+virtual void execute() = 0
+virtual void threadJoin(const UserObject &uo) = 0
+virtual void finalize() = 0
+virtual void destroy() = 0
+```
+
+Here's a short synopsis of each:
+
+* `initialize()`: Called before looping begins (i.e., before looping over nodes for a NodalUserObject).  Usually where you want to initialize some values.
+* `execute()`: Called _on_ each geometric object (i.e., each Node for a NodalUserObject).  This is where you want to do your main computation.
+* `threadJoin()`: Called during threaded loop execution.  You must take the data from "uo" and "merge" it into the data for "this" object.
+* `finalize()`: Called after the geometric loop.  Usually do some final computation here.
+* `destroy()`: Called when you need to release any dynamically created memory (i.e., when the object is being destroyed).  Basically, a destructor.
+
+So a `UserObject` will do some computation on a bunch of geometric
+objects (like on all Elements, or all Sides in a Sideset) and store
+the results of that computation _internally_.  At that point, it is up
+to you to provide an interface (functions on your `UserObject`) to
+expose that data.
+
+When another MOOSE object wants to use a `UserObject` you do that by
+calling `getUserObject<UserObjectType>("name")` in your initialization
+list... similar to getting a Function object.  Note that you have to
+provide the UserObjectType and the _reference_ that comes back to you
+from that call is of type UserObjectType.  What this means is that you
+can call functions on that object that were defined in that object.
+
+Let's look at an example.  Let's say that I need the average
+temperature on the current Block in the mesh to compute a material
+property.  To implement this without a `UserObject`, you would have
+had to create an ElementAverageValue Postprocessor for _every_ Block
+in your mesh, then create a Material that would get ALL of those
+Postprocessor values and handle them differently depending on what
+subdomain the Material was currently being evaluated on.  It would
+have worked... but it would have been very messy.
+
+You can now solve this problem by creating a new `UserObject` that
+inherits from ElementAverageValue, and call it, say,
+BlockAverageValue.  What BlockAverageValue is going to do is
+accumulate separate integrals of the value and volume in _each_ block
+and store them in the std::maps
+
+```C++
+std::map<unsigned int, Real> _block_to_integral;
+std::map<unsigned int, Real> _block_to_volume;
+```
+
+Then, inside BlockAverageValue you would create a function like this:
+
+```C++
+Real blockAverage(unsigned int subdomain_id);
+```
+
+Then, in your Material, you would get this object by name by taking
+the name in from the input file (just like you get a Function):
+```C++
+MyMaterial::MyMaterial(name, params) :
+  ...
+  _block_average_value(getUserObject<BlockAverageValue>("block_average_value_user_object")),
+  ...
+{}
+```
+
+And then in `computeQpProperties()` you would be able to do this:
+```C++
+_my_prop[_qp] = 5.9 * _block_average_value.blockAverage(_current_elem->subdomain_id());
+```
+
+To make this work in the input file you would have:
+```
+[UserObjects]
+  [./abav]
+    type = BlockAverageValue
+    variable = u
+    other_param = stuff
+  [../]
+[]
+
+[Materials]
+  [./my_mat]
+    type = MyMaterial
+    ...
+    block_average_value_user_object = abav
+  [../]
+[]
+```
+
+Basically, a `UserObject` can do whatever it wants and provide whatever
+data it wants.  It's a completely open-ended system with unlimited
+possibilities.  But, with great power comes great responsibility!  <i>do
+not overuse this sytem</i>.  If your computation fits into one of the
+other MOOSE systems, do it there instead.  
+
+Also, don't get sloppy with the `UserObject` system!  You can actually
+create your own object-oriented hierarchy with a base class that
+inherits from ElementUserObject and then have multiple implementations
+of that base class and your other MOOSE objects retrieve your
+`UserObjects` by calling:
+```C++
+getUserObject<MyBaseClass>()
+```
+Then you can use the interface defined in MyBaseClass.  This will give you
+the ability to swap in and out your _own_ `UserObjects`... providing
+tons of flexibility.
+
+For more explanation look at `LayeredIntegral` in MOOSE and the
+corresponding layered\_integral\_test in moose_test.
+
+
 ### Preconditioning
 ### Restart
 ### Misc
