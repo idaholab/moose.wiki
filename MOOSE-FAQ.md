@@ -4,7 +4,7 @@
 * [Moose Setup](#moose_setup)
 * [Coupling to an Arbitrary Number of Variables](#coupling)
 * [AuxKernel Restrictions](#auxkernels)
-* BoundaryConditions
+* [Boundary Conditions](#boundary_conditions)
 * Functions
 * UserObjects
 * Preconditioning
@@ -316,7 +316,87 @@ coupled variable.
   property value at that point?
 
 
+<a name="boundary_conditions"></a>
 ### BoundaryConditions
+
+<b>What are the names of the boundaries for 3D Generated Mesh?</b>
+
+X faces: left, right
+Y faces: front, back
+Z faces: top, bottom
+
+
+
+
+<b>Is there a difference between sideset "n" and nodeset "n"?</b>
+
+It is the "boundary" n... we don't distinguish between sidesets and
+nodesets as far as numbering goes... that has the side effect that
+sidesets and nodesets MUST have unique numbers... i.e. you _cannot_
+have a sideset with ID 1 and a nodeset with ID 1.  (Technically you
+can, but it probably won't mean what you think it will
+mean... "boundary 1" will be the _union_ of the sideset 1 and
+nodeset 1.)
+
+Come up with a scheme and stick to it.  I usually recommend numbering
+sidesets from 1 (like 1, 2, 3, 4, 5, etc.) and nodesets from 100 (like
+100, 101, 102, etc.) so that you won't have any collisions.  We use a
+similar scheme to this in BISON (although I think nodesets start at
+1,000 or 10,000 to give them more room).
+
+Further, I _highly_ recommend using boundary "naming".  In that case
+you can say "left\_nodes" or "right\_side".  To keep things straight.
+If you have a limited number of boundaries this is a good idea.  You
+can either name them in Cubit when you generate the mesh, use the
+automatic names from `GeneratedMesh` or assign names to numbers in the
+Mesh block (look at the input file syntax dump or the MOOSE manual to
+see how to do that).
+
+
+
+<b>Can we specify DirichletBC for a nodeset which might not be on the boundary?</b>
+
+Yes.  Just give it a nodeset ID (like 105 or something) and then just
+say "boundary = 105" in your DirichletBC block in your input file.
+You can do this for "internal" NeumanBCs as well but it's trickier.
+In Cubit you have to assign one side of the boundary that the sideset
+is "with respect to"... which you can do right in the Sideset section
+of Cubit.
+
+
+<b>What's the difference between PresetBC and DirichletBC?</b>
+
+`PresetBC` is a special type of `DirichletBC`.  It is useful in the
+case where you _know_ what the value of the variable should be at the
+beginning of the timestep.  It _forces_ the value of the variable at
+that boundary to be the value it is supposed to be before the solve
+even starts.  In other words, it sets the initial guess for the value of
+the variable on that boundary to be exactly the right value.
+
+DirichletBC on the other hand just uses the value from the last
+timestep (or the initial condition for the first timestep) as the
+initial guess.  This might not be a good guess (especially for the
+first timestep)... but on the other hand you might not know at all
+what the value is supposed to be (like in the case of nonlinear
+coupled DirichletBCs).
+
+So think of it like this:
+
+`PresetBC`: Set the value of the variable to what it's supposed to be and hold it there.
+`DirichletBC`: Use a guess... but really solve for the value of the variable
+
+A couple more notes on this:
+
+1. `DirichletBC` is older... so it is just used more often (even in
+   cases where a PresetBC could be used instead).
+
+2. If your problem is boundary condition driven (like a prescribed
+   displacement) you will really want to use PresetBC because that will
+   set the "forces" (i.e. residuals) in your boundary elements correctly
+   at the beginning of each solve (instead of having to "solve" for the
+   movement of the boundary nodes like with `DirichletBC`).
+
+
 ### Functions
 ### UserObjects
 ### Preconditioning
