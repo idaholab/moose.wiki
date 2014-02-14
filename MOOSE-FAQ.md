@@ -136,15 +136,107 @@ default:
 
 <a name="moose_setup"></a>
 ### Moose Setup
-Building MOOSE
 
-Four things are needed before building MOOSE:
+<b>Building MOOSE</b>
+First, make sure you have the latest version of the repository. MOOSE is constantly being updated. Update your local repository:
+```
+cd ~/projects/trunk
+svn up
+```
 
-GNU compilers either in the form of Xcode (Macintosh) or build-essentials (Ubuntu)
-GNU Fortran
-Macintosh users must use gfortran supplied by R: ​http://r.research.att.com
-​MPICH, ​HYPRE and ​PETSc
-​libMesh
+If you are receiving errors during the building of MOOSE or your
+application, there is a possibility that libMesh is not compiled
+correctly.  To verify libMesh is not the issue, first make sure you
+are up to date, and then try rebuilding it:
+```
+cd ~/projects/trunk
+svn up
+cd ~/projects/trunk/libmesh
+./build_libmesh_moose.sh
+```
+
+During the configure stage, verify you can find status messages
+similar to the following somewhere in the output:
+```
+---------------------------------------------
+----- Configuring for optional packages -----
+---------------------------------------------
+checking for /opt/packages/petsc/petsc-3.1-p8/gnu-opt/include/petsc.h... yes
+<<< Configuring library with MPI from PETSC config >>>
+<<< Configuring library with PETSc version 3.1.0 support >>>
+<<< Configuring library with Hypre support >>>
+```
+
+If you don't see this text, or there are errors about not finding
+PETSc, then please scroll down to the <b>Environment</b> section
+below, and verify that your environment is correct.
+Building libMesh may take a few minutes. Once it is complete, navigate to
+your application and run make there:
+```
+cd ~/projects/trunk/<your_application>
+make -j4
+```
+
+If there is an error during the building of your application, running
+the `run_tests` script in each directory your application depends on
+is a good way to isolate issues.  For MOOSE, for example, there is a
+separate location where tests are run from:
+```
+cd ~/projects/moose_test
+make -j4
+./run_tests -j4
+```
+
+
+<b>Environment</b>
+If something in your environment is not set correctly, check that the following environment variables are set.
+
+Verify that PETSc is indeed installed in $PETSC_DIR:
+```
+echo $PETSC_DIR
+/opt/packages/petsc/petsc-3.1-p8/gnu-opt
+```
+
+Verify that MPICH is installed:
+```
+echo $MPI_HOME
+/opt/packages/mpich2/mpich2-1.4.1p1/gnu-opt
+```
+
+Verify that we will actually be using said MPI installation:
+```
+which mpicc
+/opt/packages/mpich2/mpich2-1.4.1p1/gnu-opt/bin/mpicc
+```
+
+Verify libMesh will be using mpicc during the build:
+```
+echo $CC
+mpicc
+```
+
+Verify that gfortran is in your PATH:
+```
+which gfortran
+/usr/bin/gfortran
+```
+
+If each of these tests produces reasonable output, but libMesh still fails
+to configure/build, then you should contact Jason Miller for further
+assistance.
+
+If you're in a hurry, a simple last-step cop-out is to try
+reinstalling the MOOSE package. The MOOSE package may be re-installed
+safely multiple times, and this procedure may solve a possible
+environment issue.
+
+If you are <i>not</i> using the MOOSE redistributable package, you are
+responsible for building the following pieces of software yourself:
+* C, C++, and Fortran compilers.  We recommend Clang with GNU Fortran or the GNU Compiler Collection.
+* An MPI library.  We recommend either [mpich](http://www.mpich.org) or [openmpi](http://www.open-mpi.org).
+* [HYPRE](http://computation.llnl.gov/casc/hypre/software.html)
+* [PETSc](http://www.mcs.anl.gov/petsc)
+* [libMesh](https://github.com/libMesh/libmesh)
 
 
 ### Coupling
