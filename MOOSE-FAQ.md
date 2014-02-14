@@ -1,5 +1,3 @@
-[TOC]
-
 * [Supported Finite Element Types](#supported_finite_element_types)
 * [String-Derived Types](#string_derived_types)
 * [MooseEnum](#moose_enum)
