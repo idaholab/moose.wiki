@@ -194,31 +194,31 @@ $ ./run_tests -j4
 If something in your environment is not set correctly, check that the
 following environment variables are set.
 
-1. Verify that PETSc is indeed installed in $PETSC_DIR:
+* Verify that PETSc is indeed installed in $PETSC_DIR:
 ```Shell
 $ echo $PETSC_DIR
 /opt/packages/petsc/petsc-3.1-p8/gnu-opt
 ```
 
-1. Verify that MPICH is installed:
+* Verify that MPICH is installed:
 ```Shell
 $ echo $MPI_HOME
 /opt/packages/mpich2/mpich2-1.4.1p1/gnu-opt
 ```
 
-1. Verify that we will actually be using said MPI installation:
+* Verify that we will actually be using said MPI installation:
 ```Shell
 $ which mpicc
 /opt/packages/mpich2/mpich2-1.4.1p1/gnu-opt/bin/mpicc
 ```
 
-1. Verify libMesh will be using mpicc during the build:
+* Verify libMesh will be using mpicc during the build:
 ```Shell
 $ echo $CC
 mpicc
 ```
 
-1. Verify that gfortran is in your PATH:
+* Verify that gfortran is in your PATH:
 ```Shell
 $ which gfortran
 /usr/bin/gfortran
