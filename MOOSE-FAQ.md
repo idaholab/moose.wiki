@@ -3,7 +3,7 @@
 * [MooseEnum](#moose_enum)
 * [Moose Setup](#moose_setup)
 * [Coupling to an Arbitrary Number of Variables](#coupling)
-* AuxKernels
+* [AuxKernel Restrictions](#auxkernels)
 * BoundaryConditions
 * Functions
 * UserObjects
@@ -308,7 +308,14 @@ you have to dereference the pointers in the vectors (that's the
 `(*_vals[i])` part) and then index by `_qp` like you normally do for a
 coupled variable.
 
-### AuxKernels
+<a name="auxkernels"></a>
+### AuxKernel Restrictions
+* Nodal `AuxKernels` can't use `MaterialProperties`.
+* This is <i>not</i> an arbitrary restriction.  If a Node falls on a block
+  boundary... which Material object would you use for the material
+  property value at that point?
+
+
 ### BoundaryConditions
 ### Functions
 ### UserObjects
