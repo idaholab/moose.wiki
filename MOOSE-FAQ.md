@@ -5,7 +5,7 @@
 * [Coupling to an Arbitrary Number of Variables](#coupling)
 * [AuxKernel Restrictions](#auxkernels)
 * [Boundary Conditions](#boundary_conditions)
-* Functions
+* [Functions](#functions)
 * UserObjects
 * Preconditioning
 * Restart
@@ -397,7 +397,16 @@ A couple more notes on this:
    movement of the boundary nodes like with `DirichletBC`).
 
 
+<a name="functions"></a>
 ### Functions
+
+<b>What functions are available for the MooseParsedFunction class?</b>
+
+The function parsing capability in MOOSE comes from an external
+library called FunctionParser that is distributed with libMesh.  For
+more information, see the FunctionParser [website](http://warp.povusers.org/FunctionParser).
+
+
 ### UserObjects
 ### Preconditioning
 ### Restart
