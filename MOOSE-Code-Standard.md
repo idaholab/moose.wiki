@@ -19,7 +19,8 @@ namespace Moose
 {
 // no indent!
 
-int junkFunction()
+int // return type should go on separate line
+junkFunction()
 {
   // two spaces!
   if (name == "moose")
