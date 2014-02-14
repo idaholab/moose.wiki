@@ -1,3 +1,21 @@
+* [Supported Finite Element Types](#supported_finite_element_types)
+* [String-Derived Types](#string_derived_types)
+* [MooseEnum](#moose_enum)
+* MooseSetup
+* Coupling
+* AuxKernels
+* BoundaryConditions
+* Functions
+* UserObjects
+* Preconditioning
+* Restart
+* Misc
+* Warnings
+* Petsc 3.1 to 3.3
+
+
+
+<a name="supported_finite_element_types"></a>
 ### Supported Finite Element Types
 The following is a list of finite element families and
 their valid orders within the MOOSE framework.
@@ -19,6 +37,7 @@ you can use any order from FIRST through FORTYTHIRD.
 * `XYZ`: ANY
 
 
+<a name="string_derived_types"></a>
 ### String-Derived Types
 MOOSE has a number of string-derived types that are provided to
 improve type safety when writing Custom Actions, and for use within
@@ -45,6 +64,7 @@ applies mainly to `ElementPostprocessors`, `SidesetPostprocessors`,
 and `NodalPostprocessors` when a variable name is expected.
 
 
+<a name="moose_enum"></a>
 ### MooseEnum
 `MooseEnum` is a class designed to be a "smart" replacement for the
 C++ `enum` type. `MooseEnums` are intended for use anywhere in a input
