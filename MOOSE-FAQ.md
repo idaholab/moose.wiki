@@ -140,6 +140,7 @@ In this section, commands which are to be typed into the shell are
 preceded by a dollar sign `$`, to represent the shell prompt.
 
 <b>Building MOOSE</b>
+
 First, make sure you have the latest version of the repository. MOOSE is constantly being updated. Update your local repository:
 ```Shell
 $ cd ~/projects/trunk
@@ -191,6 +192,7 @@ $ ./run_tests -j4
 
 
 <b>Environment</b>
+
 If something in your environment is not set correctly, check that the
 following environment variables are set.
 
