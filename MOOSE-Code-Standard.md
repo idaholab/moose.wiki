@@ -25,7 +25,7 @@ junkFunction()
   // two spaces!
   if (name == "moose")
   {
-    // two spaces!
+    // Spaces on both sides of '&' and '*'
     SomeClass & a_ref;
     SomeClass * a_pointer;
   }
