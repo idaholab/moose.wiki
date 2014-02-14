@@ -1,7 +1,9 @@
+[TOC]
+
 * [Supported Finite Element Types](#supported_finite_element_types)
 * [String-Derived Types](#string_derived_types)
 * [MooseEnum](#moose_enum)
-* MooseSetup
+* [Moose Setup](#moose_setup)
 * Coupling
 * AuxKernels
 * BoundaryConditions
@@ -134,7 +136,19 @@ default:
 }
 ```
 
-### MooseSetup
+<a name="moose_setup"></a>
+### Moose Setup
+Building MOOSE
+
+Four things are needed before building MOOSE:
+
+GNU compilers either in the form of Xcode (Macintosh) or build-essentials (Ubuntu)
+GNU Fortran
+Macintosh users must use gfortran supplied by R: ​http://r.research.att.com
+​MPICH, ​HYPRE and ​PETSc
+​libMesh
+
+
 ### Coupling
 ### AuxKernels
 ### BoundaryConditions
