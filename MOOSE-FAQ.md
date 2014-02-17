@@ -8,7 +8,7 @@
 * [Functions](#functions)
 * [UserObjects](#user_objects)
 * [Using Hypre](#using_hypre)
-* Restart
+* [Restart & Recover](#restart)
 * Misc
 * Warnings
 * Petsc 3.1 to 3.3
@@ -529,7 +529,7 @@ Basically, a `UserObject` can do whatever it wants and provide whatever
 data it wants.  It's a completely open-ended system with unlimited
 possibilities.  But, with great power comes great responsibility!  <i>do
 not overuse this sytem</i>.  If your computation fits into one of the
-other MOOSE systems, do it there instead.  
+other MOOSE systems, do it there instead.
 
 Also, don't get sloppy with the `UserObject` system!  You can actually
 create your own object-oriented hierarchy with a base class that
@@ -550,7 +550,7 @@ corresponding layered\_integral\_test in moose_test.
 <a name="using_hypre"></a>
 ### Using HYPRE
 
-Hypre is an Algebraic Multigrid Preconditioner suitable for preconditioning a wide range of MOOSE-based simulations.  
+Hypre is an Algebraic Multigrid Preconditioner suitable for preconditioning a wide range of MOOSE-based simulations.
 
 These basic options work for several 2D problems:
 ```
@@ -559,7 +559,7 @@ These basic options work for several 2D problems:
   petsc_options_value = 'hypre boomeramg'
 ```
 
-When running in 3D, you need to set `-pc_hypre_boomeramg_strong_threshold` 
+When running in 3D, you need to set `-pc_hypre_boomeramg_strong_threshold`
 to 0.7 manually for best performance:
 ```
   petsc_options = '-snes_mf_operator -ksp_monitor'
@@ -568,7 +568,156 @@ to 0.7 manually for best performance:
 ```
 
 
-### Restart
+<a name="restart"></a>
+### Restart & Recover
+
+It is now possible to "continue" MOOSE solves.  "Continue"
+is in quotes because it means different things to different people.
+Within MOOSE, we distinguish between two different types of
+"continuation": Recover and Restart.
+
+<b>Recover</b>
+
+Recovering a simulation may be required because a simulation ended
+prematurely (for instance a node went down on your cluster -- or you
+hit Ctrl-C by accident -- or maybe you had num\_steps set too small)
+and you just want to continue the solve exactly as it was prior to its
+premature end.
+
+To do this, you just need to have checkpoint files turned on (more
+about that in a moment) and run the same command line you did to start
+the original solve, but append the `--recover` command line argument:
+
+```
+./bison-opt -i awesome_fuel.i --recover
+```
+
+You can make some small modifications to the input file (like
+increasing num\_steps or switching a preconditioner) but for the most
+part it's going to continue doing what it was doing.  You can also
+optionally pass a checkpoint file name base to start recovering from a
+few steps back (more on that below).
+
+The `--recover` option will <i>append</i> to the same Exodus file you were
+writing to in the original simulation.  The idea is that you should be
+able to obtain the same Exodus file whether you run the entire simulation
+all the way through, or you stop it halfway through and run it again
+with `--recover`.
+
+The `run_tests` script itself also accepts the `--recover` option.  Executing
+```
+./run_tests --recover
+```
+will run each test halfway, re-run it with the `--recover` command
+line option, and finally compare the result to an existing "gold" file
+obtained from running the simulation all the way through from start to
+finish.  You can use this feature to test whether your application has
+any issues with recovery, for example, state data not being saved and
+loaded properly. It is likely there will be issues...  more on that
+later.
+
+
+<b>Restart</b>
+
+A "Restart" in MOOSE occurs when you want to start a new calculation
+from the end of a previous one.  You accomplish this via the
+"restart\_file\_base" parameter in the Executioner block.  With a
+Restart, it is possible to solve new equations and use new Kernels,
+Materials, etc.
+
+<b>To use either Recover or Restart:</b>
+
+1.  You will need "Checkpoint" files.  Checkpoint files are "state"
+    files that get written into a directory alongside your normal
+    output file.  Let's say you have specified `Output/file_base=out`.
+    The Checkpoint files will then be written int a directory called
+    "out\_cp".  There will be LOTS of different types of state files
+    in that directory: mesh (xdr), EquationSystems (xdr),
+    RestartableData (rd) and Material (msmp)... and they will be
+    numbered according to the time step they are holding the state
+    for.
+
+    To turn on writing of Checkpoint files, you use
+    `Output/num_checkpoint_files` in your input file.  The number that
+    you set that to will determine the number of timesteps worth of
+    Checkpoint files to keep around.  Thus, if you set it to "1" only
+    the last timestep will have a Checkpoint file.  If you set it to
+    two, you will have Checkpoint files for the last 2 timesteps, etc.
+
+1.  When using `--recover` or restart\_file\_base you can pass in a Checkpoint file "base" to use as follows:
+    ```
+    ./bison-opt -i awesome_fuel.i --recover out_cp/0023
+    ```
+
+    or (in your input file for restart)
+
+    ```
+    [Executioner]
+      restart_file_base = out_cp/0023
+    []
+    ```
+
+    That will Recover or Restart (respectively) the simulation using Checkpoint file 0023.
+
+1.  Finally, to make all of this work you need to be saving and loading any "state" data in your application.
+
+    In any MOOSE-based object (Kernels, etc.) you now have access to a couple of new functions:
+
+    ```C++
+      T & declareRestartableData(std::string data_name);
+      T & declareRestartableData(std::string data_name, const T & init_value);
+    ```
+
+    Notice that these return <i>C++ references</i>!
+
+    Thus, if you had a member variable in your Postprocessor that was holding some state:
+
+    ```C++
+    class Stuff
+    {
+      Real _my_state;
+    };
+    ```
+
+    To make sure that `_my_state` gets stored and loaded properly when
+    doing a Recover or Restart, you must first turn it into a
+    <i>reference</i>:
+
+    ```C++
+    class Stuff
+    {
+      Real & _my_state;
+    };
+    ```
+
+    And then, in the initialization list of your constructor for that class, initialize your reference:
+
+    ```C++
+    Stuff::Stuff() :
+      _my_state(declareRestartableData<Real>("my_state", 3.7)
+    {}
+    ```
+
+    This tells MOOSE about your state data and returns a <i>reference</i> that
+    you then hold onto in `_my_state` and use in a normal way (nothing
+    else about your code needs to change).  The "3.7" there is just
+    setting the initial value of the data, this part is optional.
+
+    In this way, you can tell MOOSE about all of the state data you
+    might have in any of your objects and then MOOSE will handle the
+    storing and loading of that data automatically.  Note that not all
+    class data is automatically required to be "state" data.  In
+    particular, any class data which can be recomputed from another
+    piece of class data, the nonlinear solution vector, etc. does not
+    need to be treated as "state".
+
+    The Restart system can also deal with nested data types like
+    `std::vector<std::map<std::string, Real> >`.  However, there are
+    also ways to create special data writers and readers for unique
+    objects.  Custom data writers and readers are beyond the scope of
+    this article, however, since they will typically not be required.
+
+
 ### Misc
 ### Warnings
 ### Petsc 3.1 to 3.3
