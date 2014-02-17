@@ -12,7 +12,7 @@
 * [Restart & Recover](#restart)
 * [Searchable Dump](#searchable_dump)
 * [WARNING: Second derivatives are not currently correctly calculated on non-affine elements!](#warning_second)
-* Petsc 3.1 to 3.3
+* [Line Search](#line_search)
 
 
 
@@ -824,5 +824,29 @@ This warning can safely be ignored if:
 * You require second derivative information only in an approximate sense (for example to implement a stabilization algorithm).
 
 
-## Petsc 3.1 to 3.3 [(back to top)](#back_to_top)
 
+<a name="line_search"></a>
+## Line Search [(back to top)](#back_to_top)
+
+Since the nonlinear solver line search option is crucial to the
+performance of MOOSE, and because the way one sets these options has
+changed a few times over the life of the PETSc project, the MOOSE team
+has provided a uniform (command line/input file) interface for setting
+these options.  Specifically, the user may specify:
+```
+[Executioner]
+  # PETSc < 3.3.0
+  line_search = 'default/cubic/quadratic/none/basic/basicnonorms'
+
+  # PETSc >= 3.3.0
+  line_search = 'default/shell/none/basic/l2/bt/cp'
+[]
+```
+With the exception of `none`, which implies `basic`, the user should
+refer to the PETSc documentation for the meaning of these strings:
+<!--- * [PETSc 3.0.0](http://www.mcs.anl.gov/petsc/petsc-3.0.0/docs/manualpages/SNES/SNESLineSearchSet.html) -->
+<!--- * [PETSc 3.1.0](http://www.mcs.anl.gov/petsc/petsc-3.1.0/docs/manualpages/SNES/SNESLineSearchSet.html) -->
+* [PETSc 3.2](http://www.mcs.anl.gov/petsc/petsc-3.2/docs/manualpages/SNES/SNESLineSearchSet.html), old style
+* [PETSc 3.3](http://www.mcs.anl.gov/petsc/petsc-3.3/docs/manualpages/SNES/SNESLineSearchType.html), new style
+<!--- * [PETSc 3.4](http://www.mcs.anl.gov/petsc/petsc-3.4/docs/manualpages/SNES/SNESLineSearchType.html) -->
+* [PETSc current](http://www.mcs.anl.gov/petsc/petsc-current/docs/manualpages/SNES/SNESLineSearchType.html)
