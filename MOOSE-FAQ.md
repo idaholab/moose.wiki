@@ -11,7 +11,7 @@
 * [Using Hypre](#using_hypre)
 * [Restart & Recover](#restart)
 * [Searchable Dump](#searchable_dump)
-* Warnings
+* [WARNING: Second derivatives are not currently correctly calculated on non-affine elements!](#warning_second)
 * Petsc 3.1 to 3.3
 
 
@@ -804,7 +804,24 @@ wildcard character.
 ```
 
 
-## Warnings [(back to top)](#back_to_top)
+<a name="warning_second"></a>
+## WARNING: Second derivatives are not currently correctly calculated on non-affine elements! [(back to top)](#back_to_top)
+
+This warning is triggered (at most once per run of a MOOSE-based
+application) whenever you (or MOOSE) request the computation of second
+derivatives on a non-affine finite element.
+
+A non-affine element is any whose map "T(x) : R^3 -> R^3" from
+reference to physical space <i>cannot</i> be expressed as T(x) = Ax +
+b, where A and b are independent of x.  Examples of non-affine
+elements are planar but non-parallelogram QUAD4/8/9s, and non-planar
+QUAD4/8/9s.  TET4, TRI3, and EDGE2 elements, on the other hand, are
+always affine.
+
+
+This warning can safely be ignored if:
+* You are not explicitly using second derivatives in your code.
+* You require second derivative information only in an approximate sense (for example to implement a stabilization algorithm).
 
 
 ## Petsc 3.1 to 3.3 [(back to top)](#back_to_top)
