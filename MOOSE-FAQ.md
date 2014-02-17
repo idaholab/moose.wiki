@@ -7,7 +7,7 @@
 * [Boundary Conditions](#boundary_conditions)
 * [Functions](#functions)
 * [UserObjects](#user_objects)
-* Preconditioning
+* [Using Hypre](#using_hypre)
 * Restart
 * Misc
 * Warnings
@@ -547,7 +547,27 @@ For more explanation look at `LayeredIntegral` in MOOSE and the
 corresponding layered\_integral\_test in moose_test.
 
 
-### Preconditioning
+<a name="using_hypre"></a>
+### Using HYPRE
+
+Hypre is an Algebraic Multigrid Preconditioner suitable for preconditioning a wide range of MOOSE-based simulations.  
+
+These basic options work for several 2D problems:
+```
+  petsc_options = '-snes_mf_operator -ksp_monitor'
+  petsc_options_iname = '-pc_type -pc_hypre_type'
+  petsc_options_value = 'hypre boomeramg'
+```
+
+When running in 3D, you need to set `-pc_hypre_boomeramg_strong_threshold` 
+to 0.7 manually for best performance:
+```
+  petsc_options = '-snes_mf_operator -ksp_monitor'
+  petsc_options_iname = '-pc_type -pc_hypre_type -pc_hypre_boomeramg_strong_threshold'
+  petsc_options_value = 'hypre boomeramg 0.7'
+```
+
+
 ### Restart
 ### Misc
 ### Warnings
