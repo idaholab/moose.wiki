@@ -321,9 +321,9 @@ coupled variable.
 
 ### What are the names of the boundaries for 3D Generated Mesh?
 
-X faces: left, right
-Y faces: front, back
-Z faces: top, bottom
+* X faces: left, right
+* Y faces: front, back
+* Z faces: top, bottom
 
 
 
