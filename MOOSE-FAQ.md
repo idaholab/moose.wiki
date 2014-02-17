@@ -16,7 +16,7 @@
 
 
 <a name="supported_finite_element_types"></a>
-### Supported Finite Element Types
+## Supported Finite Element Types
 The following is a list of finite element families and
 their valid orders within the MOOSE framework.
 
@@ -38,7 +38,7 @@ you can use any order from FIRST through FORTYTHIRD.
 
 
 <a name="string_derived_types"></a>
-### String-Derived Types
+## String-Derived Types
 MOOSE has a number of string-derived types that are provided to
 improve type safety when writing Custom Actions, and for use within
 the Peacock GUI.  When writing Custom Actions, you will encounter
@@ -65,7 +65,7 @@ and `NodalPostprocessors` when a variable name is expected.
 
 
 <a name="moose_enum"></a>
-### MooseEnum
+## MooseEnum
 `MooseEnum` is a class designed to be a "smart" replacement for the
 C++ `enum` type. `MooseEnums` are intended for use anywhere in a input
 file where your parameter has some fixed number of options. By using a
@@ -135,11 +135,11 @@ default:
 ```
 
 <a name="moose_setup"></a>
-### Moose Setup
+## Moose Setup
 In this section, commands which are to be typed into the shell are
 preceded by a dollar sign `$`, to represent the shell prompt.
 
-<b>Building MOOSE</b>
+### Building MOOSE
 
 First, make sure you have the latest version of the repository. MOOSE is constantly being updated. Update your local repository:
 ```Shell
@@ -191,7 +191,7 @@ $ ./run_tests -j4
 ```
 
 
-<b>Environment</b>
+### Environment
 
 If something in your environment is not set correctly, check that the
 following environment variables are set.
@@ -245,7 +245,7 @@ responsible for building the following pieces of software yourself:
 
 
 <a name="coupling"></a>
-### Coupling To an Arbitrary Number of Variables
+## Coupling To an Arbitrary Number of Variables
 The trick here is to do "vector coupling".  What this means is
 coupling to an arbitrary number of variables simultaneously.
 
@@ -309,7 +309,7 @@ you have to dereference the pointers in the vectors (that's the
 coupled variable.
 
 <a name="auxkernels"></a>
-### AuxKernel Restrictions
+## AuxKernel Restrictions
 * Nodal `AuxKernels` can't use `MaterialProperties`.
 * This is <i>not</i> an arbitrary restriction.  If a Node falls on a block
   boundary... which Material object would you use for the material
@@ -317,9 +317,9 @@ coupled variable.
 
 
 <a name="boundary_conditions"></a>
-### BoundaryConditions
+## BoundaryConditions
 
-<b>What are the names of the boundaries for 3D Generated Mesh?</b>
+### What are the names of the boundaries for 3D Generated Mesh?
 
 X faces: left, right
 Y faces: front, back
@@ -328,7 +328,7 @@ Z faces: top, bottom
 
 
 
-<b>Is there a difference between sideset "n" and nodeset "n"?</b>
+### Is there a difference between sideset "n" and nodeset "n"?
 
 It is the "boundary" n... we don't distinguish between sidesets and
 nodesets as far as numbering goes... that has the side effect that
@@ -354,7 +354,7 @@ see how to do that).
 
 
 
-<b>Can we specify DirichletBC for a nodeset which might not be on the boundary?</b>
+### Can we specify DirichletBC for a nodeset which might not be on the boundary?
 
 Yes.  Just give it a nodeset ID (like 105 or something) and then just
 say "boundary = 105" in your DirichletBC block in your input file.
@@ -364,7 +364,7 @@ is "with respect to"... which you can do right in the Sideset section
 of Cubit.
 
 
-<b>What's the difference between PresetBC and DirichletBC?</b>
+### What's the difference between PresetBC and DirichletBC?
 
 `PresetBC` is a special type of `DirichletBC`.  It is useful in the
 case where you _know_ what the value of the variable should be at the
@@ -398,9 +398,9 @@ A couple more notes on this:
 
 
 <a name="functions"></a>
-### Functions
+## Functions
 
-<b>What functions are available for the MooseParsedFunction class?</b>
+### What functions are available for the MooseParsedFunction class?
 
 The function parsing capability in MOOSE comes from an external
 library called FunctionParser that is distributed with libMesh.  For
@@ -409,7 +409,7 @@ more information, see the FunctionParser [website](http://warp.povusers.org/Func
 
 
 <a name="user_objects"></a>
-### UserObjects
+## UserObjects
 
 This is still a new system - and we haven't done documentation for it
 yet because it's been in quite a bit of flux.  I still expect at least
@@ -548,7 +548,7 @@ corresponding layered\_integral\_test in moose_test.
 
 
 <a name="using_hypre"></a>
-### Using HYPRE
+## Using HYPRE
 
 Hypre is an Algebraic Multigrid Preconditioner suitable for preconditioning a wide range of MOOSE-based simulations.
 
@@ -569,14 +569,14 @@ to 0.7 manually for best performance:
 
 
 <a name="restart"></a>
-### Restart & Recover
+## Restart & Recover
 
 It is now possible to "continue" MOOSE solves.  "Continue"
 is in quotes because it means different things to different people.
 Within MOOSE, we distinguish between two different types of
 "continuation": Recover and Restart.
 
-<b>Recover</b>
+### Recover
 
 Recovering a simulation may be required because a simulation ended
 prematurely (for instance a node went down on your cluster -- or you
@@ -617,7 +617,7 @@ loaded properly. It is likely there will be issues...  more on that
 later.
 
 
-<b>Restart</b>
+### Restart
 
 A "Restart" in MOOSE occurs when you want to start a new calculation
 from the end of a previous one.  You accomplish this via the
@@ -625,7 +625,7 @@ from the end of a previous one.  You accomplish this via the
 Restart, it is possible to solve new equations and use new Kernels,
 Materials, etc.
 
-<b>To use either Recover or Restart:</b>
+### To use either Recover or Restart:
 
 1.  You will need "Checkpoint" files.  Checkpoint files are "state"
     files that get written into a directory alongside your normal
@@ -718,7 +718,7 @@ Materials, etc.
     this article, however, since they will typically not be required.
 
 
-### Misc
-### Warnings
-### Petsc 3.1 to 3.3
+## Misc
+## Warnings
+## Petsc 3.1 to 3.3
 
