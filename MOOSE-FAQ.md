@@ -10,7 +10,7 @@
 * [UserObjects](#user_objects)
 * [Using Hypre](#using_hypre)
 * [Restart & Recover](#restart)
-* Misc
+* [Searchable Dump](#searchable_dump)
 * Warnings
 * Petsc 3.1 to 3.3
 
@@ -719,7 +719,93 @@ Materials, etc.
     this article, however, since they will typically not be required.
 
 
-## Misc [(back to top)](#back_to_top)
+<a name="searchable_dump"></a>
+## Searchable Dump [(back to top)](#back_to_top)
+
+You can search through your application's registered syntax using the
+`--dump` command line option.  If you provide an extra search string
+after `--dump`, only parameters, blocks, and values matching the
+search string are returned.
+
+Example 1 - Look for all parameters in the block named ElementL2Error.
+```
+./appname-opt --dump ElementL2Error
+```
+
+```
+[Postprocessors]
+  [./ElementL2Error]
+    block      = ANY_BLOCK_ID   # block ID or name where the postprocessor works
+    execute_on = residual       # Set to (residual|timestep|timestep_begin) to execute only at that moment
+    function   = (required)     # The analytic solution to compare against
+    output     = both           # The values are: none, screen, file, both (no output, output to screen ...
+                                # only, output to files only, output both to screen and files)
+    type       = ElementL2Error
+    variable   = (required)     # The name of the variable that this postprocessor operates on
+  [../]
+[]
+```
+
+
+Example 2 - Look for all places in the input file that have a
+parameter that begins with "output_" Note the use of the asterisk as a
+wildcard character.
+```
+./appname-opt --dump output_*
+```
+
+```
+[BCs]
+  [./PlenumPressure]
+    output_initial_moles   =      # The reporting postprocessor to use for the initial moles of gas.
+
+    [./*]
+      output_initial_moles =      # The reporting postprocessor to use for the initial moles of gas.
+    [../]
+  [../]
+[]
+
+[Materials]
+  [./CreepUO2]
+    output_iteration_info  = 0    # Set true to output sub-newton iteration information
+  [../]
+
+  [./PLC_LSH]
+    output_iteration_info  = 0    # Set true to output sub-newton iteration information
+  [../]
+
+  [./PowerLawCreep]
+    output_iteration_info  = 0    # Set true to output sub-newton iteration information
+  [../]
+
+  [./ThermalIrradiationCreepPlasZr4]
+    output_iteration_info  = 0    # Set true to output sub-newton iteration information
+  [../]
+
+  [./ThermalIrradiationCreepZr4]
+    output_iteration_info  = 0    # Set true to output sub-newton iteration information
+  [../]
+[]
+
+[Output]
+  output_displaced         = 0    # Requests that displaced mesh files are written at each solve
+  output_initial           = 0    # Requests that the initial condition is output to the solution file
+  output_solution_history  = 0    # Requests that the 'solution history' is output, the solution history ...
+                                  # is the number of nonlinear / linear solves that are done for each step.
+  output_variables         =      # A list of the variables that should be in the Exodus output file.  If ...
+                                  # this is not provided then all variables will be in the output.
+
+  [./OverSampling]
+    output_initial         = 0    # Requests that the initial condition is output to the solution file
+    output_variables       =      # A list of the variables that should be in the Exodus output file.  If ...
+                                  # this is not provided then all variables will be in the output.
+  [../]
+[]
+```
+
+
 ## Warnings [(back to top)](#back_to_top)
+
+
 ## Petsc 3.1 to 3.3 [(back to top)](#back_to_top)
 
