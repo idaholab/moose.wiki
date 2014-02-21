@@ -7,3 +7,5 @@ Welcome to the moose wiki!
 [Build Status](http://www.moosebuild.com/moose)
 
 [[MOOSE FAQ]]
+
+[[libMesh]]
