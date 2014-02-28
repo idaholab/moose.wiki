@@ -34,6 +34,11 @@ git clone git@github.com:username/moose.git
 cd moose
 git remote add upstream https://github.com/idaholab/moose.git
 ```
+or, if you had a problem with https, 
+```
+cd moose
+git remote add upstream git@github.com:idaholab/moose.git
+```
 5. Make your modifications and commit them to a branch (be sure to reference an Issue # in your commit messages.)
 6. Before contributing your changes you should rebase them on top of the current set of patches in the "devel" branch in the real MOOSE repo:
 ```
