@@ -25,6 +25,10 @@ The first step in modifying MOOSE is to create your own fork where you can commi
 ```
 git clone https://github.com/username/moose.git
 ```
+If this returns "fatal: Unable to find remote helper for 'https'" you might be behind a firewall.  Try:
+```
+git clone git@github.com:username/moose.git
+```
 4. Add the real MOOSE repository as a remote named "upstream":
 ```
 cd moose
