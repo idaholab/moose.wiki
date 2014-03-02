@@ -9,3 +9,5 @@ Welcome to the moose wiki!
 [[MOOSE FAQ]]
 
 [[libMesh]]
+
+[[Tips]]
