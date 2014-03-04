@@ -11,3 +11,5 @@ Welcome to the moose wiki!
 [[libMesh]]
 
 [[Tips]]
+
+[Developing MOOSE on GitHub](images/moose_github.pdf)
