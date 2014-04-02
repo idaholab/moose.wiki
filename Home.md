@@ -1,2 +1,1 @@
-
-## Please see the official website: [http://mooseframework.com](http://mooseframework.com)
+## Please see the official website: [http://mooseframework.org](http://mooseframework.org)
