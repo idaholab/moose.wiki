@@ -33,7 +33,7 @@ Hi <YOUR USERNAME>! You've successfully authenticated, but GitHub does not provi
 
 If you don't see such a message, your SSH keys have not been setup properly.
 
-## Moving an application's fork
+## Copying your application forks
 
 If you are a developer, you likely "forked" applications in order to develop in your own repository before creating merge requests. If you would like to move these forks, you may do so with the instructions that follow. Note that all forks on hpcgitlab.hpc.inl.gov will remain archived for your access in the future as needed.
 
@@ -65,3 +65,15 @@ cd ${REPO_NAME}.git
 git push --mirror git@github.inl.gov:${GITHUBINL_USERNAME}/${REPO_NAME}.git
 rm -rf ~/move_fork
 ```
+
+## Updating cloned repos
+
+Updating a currently cloned repository is quite situational. To see how your current remotes are setup in a cloned repo, run the following in the repo:
+
+```
+git remote -v
+```
+
+- [foo](#With-origin-and-upstream)
+
+### With origin and upstream
