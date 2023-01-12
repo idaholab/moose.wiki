@@ -15,7 +15,7 @@ Proceed to [github.inl.gov](https://github.inl.gov).
 
 Enter your HPC e-mail address, next, your HPC password, next, and then your HPC RSA PIN + token.
 
-For the instructions that follow, you will need to know your username on github.inl.gov. This username can be found by clicking on the profile button in the top right corner after signed in.
+For the instructions that follow, you will need to know your username on github.inl.gov. This username can be found by clicking on the profile button in the top right corner after signing in.
 
 ## Setting up SSH keys
 
