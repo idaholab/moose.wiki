@@ -1,5 +1,7 @@
 The NCRC at INL is transitioning all protected, distributed software to [github.inl.gov](https://github.inl.gov). This service is public and will not require a proxy through INL HPC or hpcondemand to access resources remotely.
 
+Follow these instructions in order to complete the transition. If you have any questions, please feel free to ask questions by e-mailing moose-ncrc@inl.gov.
+
 ## Signing into github.inl.gov
 
 Proceed to [github.inl.gov](https://github.inl.gov).
@@ -106,3 +108,15 @@ Contact us at moose-ncrc@inl.gov. We're glad to help.
 
 - Change whatever your upstream remote is to `git@github.inl.gov:ncrc/<REPO_NAME>.git`
 - Change fork remotes to `git@github.inl.gov:<USERNAME>/<REPO_NAME>.git`
+
+### Updating cloned repo submodules
+
+For applications that have protected submodules (the vast majority of them), you will also need to update what those submodules point to. 
+
+First, you must be on a branch that is up to date with the latest version of the application. This could be checking out a `devel` or `master` branch and making sure it is up to date, or rebasing a development branch on an up-to-date branch. For assistance with this, please feel free to contact us.
+
+Once you are on a branch that is up to date, simply run:
+
+```
+git submodule sync
+```
