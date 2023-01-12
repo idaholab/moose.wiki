@@ -76,6 +76,7 @@ git remote -v
 
 - [With just origin](#With-just-origin): You have an `origin` remote that points to an `idaholab` repository, i.e., `git@hpcgitlab.hpc.inl.gov:idaholab/<REPO_NAME>`. This will be the case if you cloned an application's repository without forking it.
 - [With origin and upstream](#With-origin-and-upstream): You have an `origin` remote that points to your fork and a `upstream` remote that points to the main repository (an `idaholab` repository). The method is used explicitly in the Bison setup instructions.
+- [Neither of the above](#Neither-of-the-above): You don't fit into one of the above.
 - [You are a git master](#You-are-a-git-master): You're very comfortable with git. You just want to be told what to do in a summary.
 
 The commands that follow are to be ran from within the repository. Change `<GITHUB_USERNAME>` to your github.inl.gov username and `<REPO_NAME>` to the name of the repo.
@@ -94,6 +95,10 @@ Set `<GITHUBINL_USERNAME>` to your github.inl.gov username and `<REPO_NAME>` to 
 git remote set-url origin git@github.inl.gov:<GITHUBINL_USERNAME>/<REPO_NAME>.git
 git remote set-url upstream git@github.inl.gov:ncrc/<REPO_NAME>.git
 ```
+
+### Neither of the above
+
+Contact us at moose-ncrc@inl.gov. We're glad to help.
 
 ### You are a git master
 
