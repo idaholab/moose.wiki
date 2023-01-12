@@ -35,6 +35,8 @@ If you don't see such a message, your SSH keys have not been setup properly.
 
 ## Moving an application's fork
 
+If you are a developer, you likely "forked" applications in order to develop in your own repository before creating merge requests. If you would like to move these forks, you may do so with the instructions that follow. Note that all forks on hpcgitlab.hpc.inl.gov will remain archived for your access in the future as needed.
+
 First, proceed to [github.inl.gov/ncrc](https://github.inl.gov/ncrc), find the repo you want to fork, go to it, and click "Fork" in the top right corner.
 
 Set the following environment variables based on your case, where `<HPC_USERNAME>` should be set to your INL HPC username, `<GITHUBINL_USERNAME>` should be set to your github.inl.gov username, and `<REPO_NAME>` should be set to the name of the repo:
