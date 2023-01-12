@@ -74,6 +74,27 @@ Updating a currently cloned repository is quite situational. To see how your cur
 git remote -v
 ```
 
-- [foo](#With-origin-and-upstream)
+- [With just origin](#With-just-origin): You have an `origin` remote that points to an `idaholab` repository, i.e., `git@hpcgitlab.hpc.inl.gov:idaholab/<REPO_NAME>`. This will be the case if you cloned an application's repository without forking it.
+- [With origin and upstream](#With-origin-and-upstream): You have an `origin` remote that points to your fork and a `upstream` remote that points to the main repository (an `idaholab` repository). The method is used explicitly in the Bison setup instructions.
+- [You are a git master](#You-are-a-git-master): You're very comfortable with git. You just want to be told what to do in a summary.
+
+The commands that follow are to be ran from within the repository. Change `<GITHUB_USERNAME>` to your github.inl.gov username and `<REPO_NAME>` to the name of the repo.
+
+### With just origin
+
+```
+git remote set-url origin git@github.inl.gov:ncrc/<REPO_NAME>.git
+```
 
 ### With origin and upstream
+
+Set `<GITHUBINL_USERNAME>` to your github.inl.gov username and `<REPO_NAME>` to the name of the repo:
+
+```
+git remote set-url origin git@github.inl.gov:<GITHUBINL_USERNAME>/<REPO_NAME>.git
+git remote set-url upstream git@github.inl.gov:ncrc/<REPO_NAME>.git
+```
+
+### You are a git master
+
+Change whatever your upstream remote is to `git@github.inl.gov:ncrc/<REPO_NAME>.git` and your forks to `git@github.inl.gov:<USERNAME>/<REPO_NAME>.git
