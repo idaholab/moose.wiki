@@ -44,17 +44,17 @@ First, proceed to [github.inl.gov/ncrc](https://github.inl.gov/ncrc), find the r
 Set the following environment variables based on your case, where `<HPC_USERNAME>` should be set to your INL HPC username, `<GITHUBINL_USERNAME>` should be set to your github.inl.gov username, and `<REPO_NAME>` should be set to the name of the repo:
 
 ```
-HPC_USERNAME=<HPC_USERNAME>
-GITHUBINL_USERNAME=<GITHUBINL_USERNAME>
-REPO_NAME=<REPO_NAME>
+export HPC_USERNAME=<HPC_USERNAME>
+export GITHUBINL_USERNAME=<GITHUBINL_USERNAME>
+export REPO_NAME=<REPO_NAME>
 ```
 
 For example, if my HPC username was `billb`, my GitHub username was `billy-bob`, and I wanted to port my `bison` fork, I would run the following:
 
 ```
-HPC_USERNAME=billb
-GITHUBINL_USERNAME=billy-bob
-REPO_NAME=bison
+export HPC_USERNAME=billb
+export GITHUBINL_USERNAME=billy-bob
+export REPO_NAME=bison
 ```
 
 After setting the variables, copy and run the following (with no need to change anything as you have set the variables above):
