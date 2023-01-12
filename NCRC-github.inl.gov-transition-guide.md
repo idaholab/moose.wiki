@@ -109,7 +109,7 @@ Contact us at moose-ncrc@inl.gov. We're glad to help.
 - Change whatever your upstream remote is to `git@github.inl.gov:ncrc/<REPO_NAME>.git`
 - Change fork remotes to `git@github.inl.gov:<USERNAME>/<REPO_NAME>.git`
 
-### Updating cloned repo submodules
+## Updating cloned repo submodules
 
 For applications that have protected submodules (the vast majority of them), you will also need to update what those submodules point to. 
 
