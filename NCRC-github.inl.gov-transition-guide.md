@@ -104,4 +104,5 @@ Contact us at moose-ncrc@inl.gov. We're glad to help.
 
 ### You are a git master
 
-Change whatever your upstream remote is to `git@github.inl.gov:ncrc/<REPO_NAME>.git` and your forks to `git@github.inl.gov:<USERNAME>/<REPO_NAME>.git
+- Change whatever your upstream remote is to `git@github.inl.gov:ncrc/<REPO_NAME>.git`
+- Change fork remotes to `git@github.inl.gov:<USERNAME>/<REPO_NAME>.git`
