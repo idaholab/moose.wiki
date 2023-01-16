@@ -62,9 +62,9 @@ After setting the variables, copy and run the following (with no need to change 
 ```
 mkdir ~/move_fork
 cd ~/move_fork
-git clone --mirror git@hpcgitlab.hpc.inl.gov:${HPC_USERNAME}/${REPO_NAME}.git
+git clone --bare git@hpcgitlab.hpc.inl.gov:${HPC_USERNAME}/${REPO_NAME}.git
 cd ${REPO_NAME}.git
-git push --mirror git@github.inl.gov:${GITHUBINL_USERNAME}/${REPO_NAME}.git
+git push --all --force git@github.inl.gov:${GITHUBINL_USERNAME}/${REPO_NAME}.git
 cd ..
 rm -rf ~/move_fork
 ```
