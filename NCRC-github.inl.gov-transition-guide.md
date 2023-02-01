@@ -4,36 +4,7 @@ Follow these instructions in order to complete the transition. If you have any q
 
 ## Signing into github.inl.gov
 
-Proceed to [github.inl.gov](https://github.inl.gov).
-
-### Internal (INL) users
-
-- If in the office or on VPN: Enter your INL e-mail address at the login screen. 
-- If not on the VPN (home network): Sign in with your badge (click "Sign in with PIV / CAC card" as you would with signing into the GlobalProtect VPN).
-
-### External (non-INL) users
-
-Enter your HPC e-mail address, next, your HPC password, next, and then your HPC RSA PIN + token.
-
-For the instructions that follow, you will need to know your username on github.inl.gov. This username can be found by clicking on the profile button in the top right corner after signing in.
-
-## Setting up SSH keys
-
-Proceed to [github.inl.gov/settings/keys](https://github.inl.gov/settings/keys) to add your keys for SSH access. If you need assistance, you can view the GitHub article [here](https://docs.github.com/en/enterprise-server@3.6/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) for generating and adding a key using this interface.
-
-Verify that the SSH key works by running the following:
-
-```
-ssh git@github.inl.gov
-```
-
-You should see something like:
-
-```
-Hi <YOUR USERNAME>! You've successfully authenticated, but GitHub does not provide shell access.
-```
-
-If you don't see such a message, your SSH keys have not been setup properly.
+Proceed to [mooseframework.inl.gov/help/inl/applications.html](https://mooseframework.inl.gov/help/inl/applications.html) and click on the "Level 4 - Source Access" link for your application of interest. The "Cloning" section contains information for how to first login and setup SSH key access to the new service.
 
 ## Copying your application forks
 
