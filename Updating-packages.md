@@ -8,7 +8,7 @@ First make the changes to the necessary files that the packages utilize and stag
 - An apptainer definition file (example: `apptainer/moose-dev.def`)
 - A conda package meta configuration (example: `conda/tools/meta.yaml.template`)
 
-Within the same commit, modify the version (and sometimes build number) for the packages that you have modified within `scripts/versioner.yaml`.
+Within the same commit, modify the version (and sometimes build number) for the packages that you have modified within `scripts/versioner.yaml`. If you modify a package that also has other packages that depend on it (note the comment above each package in `versioner.yaml` about "dependers"), you will also need to bump the versions for those dependent packages.
 
 Commit all of these changes together in a single commit if possible.
 
