@@ -4,7 +4,7 @@ The management of versions for distributed packages (apptainer and conda) is don
 
 First, make the changes to the necessary files that the packages utilize and stage them for a commit. Such changes are:
 
-- A submodule (example: libmesh, petsc)
+- A submodule (example: libmesh, petsc, wasp)
 - An apptainer definition file (example: `apptainer/moose-dev.def`)
 - A conda package meta configuration (example: `conda/tools/meta.yaml.template`)
 
