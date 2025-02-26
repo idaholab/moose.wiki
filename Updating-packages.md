@@ -26,13 +26,13 @@ git status
 
 to note the conda configuration changes that have been modified. Add these files and commit them separately.
 
-At this point, the package modification and update should be complete. Run:
+At this point, the package modification and update should be complete. Run (you should change `upstream` to whatever remote contains `idaholab/moose`)
 
 ```bash
 ./scripts/versioner.py --verify upstream/master
 ```
 
-to inspect the changes to packages that have been made. This verification step is split into two pieces: checking the state of the templated files and checking the state of the versions. Common errors you will see are listed below:
+to inspect the changes to packages that have been made.  This verification step is split into two pieces: checking the state of the templated files and checking the state of the versions. Common errors you will see are listed below:
 
 - Within the template summary, if any of the statuses are noted as BEHIND in red, you need to redo and re-commit the `--build-templates` step.
 - Within the version summary, if any of the status are noted as NEED BUMP in red, you failed to bump the version of that package within `scripts/versioner.yaml`.
