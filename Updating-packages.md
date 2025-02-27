@@ -45,6 +45,6 @@ Run the following:
 ./scripts/versioner.py --summary
 ```
 
-You should see output in the form of YAML. Take this output and paste it to the end of `scripts/versioner_hashes.yaml`. If possible, append the PR number that your changes are a part of as a comment to the 40 character hash (scroll up in `versioner_hashes.yaml` for an example). Commit this change separately.
+You should see output in the form of YAML. Take this output and paste it to the end of `scripts/tests/versioner_hashes.yaml`. If possible, append the PR number that your changes are a part of as a comment to the 40 character hash (scroll up in `versioner_hashes.yaml` for an example). Commit this change separately.
 
 
