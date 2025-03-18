@@ -2,15 +2,13 @@ The management of versions for distributed packages (apptainer and conda) is don
 
 # Process
 
-First, make the changes to the necessary files that the packages utilize and stage them for a commit. Such changes are:
+First, make the changes to the necessary files that the packages utilize and commit them. Such changes are:
 
 - A submodule (example: libmesh, petsc, wasp)
 - An apptainer definition file (example: `apptainer/moose-dev.def`)
 - A conda package meta configuration (example: `conda/tools/meta.yaml.template`)
 
-Within the same commit, modify the version (and sometimes build number) for the packages that you have modified within `scripts/versioner.yaml`. If you modify a package that also has other packages that depend on it (note the comment above each package in `versioner.yaml` about "dependers"), you will also need to bump the versions for those dependent packages.
-
-Commit all of these changes together in a single commit, if possible.
+Modify the version (and sometimes build number) for the packages that you have modified within `scripts/versioner.yaml`. If you modify a package that also has other packages that depend on it (note the comment above each package in `versioner.yaml` about "dependers"), you will also need to bump the versions for those dependent packages. Commit this change to `versioner.yaml` with message describing what packages are changed.
 
 The version of each conda package is determined through a templating process. That is, there is no longer a need to modify the `meta.yaml` and `conda_build_config.yaml` entries by hand for every change. Once you have committed the changes above (changed files and versions in `scripts/versioner.yaml`), you need to update the conda configuration files from the automated templating process. To do this, run:
 
@@ -24,7 +22,19 @@ from the MOOSE repository root. Then, run:
 git status
 ```
 
-to note the conda configuration changes that have been modified. Add these files and commit them separately.
+to note the conda configuration changes that have been modified. Add these files and amend the previous commit with them:
+
+```bash
+git commit --amend --no-edit
+```
+
+At this point you should have a commit structure that looks like this:
+```
+> git log --oneline
+a32sdf8a14 Bumping something and something (modifications to versioner.yaml and packages' meta.yaml and conda_build_config.yaml)
+2d1asf66a5 Changes to package requiring version bump
+...
+```
 
 At this point, the package modification and update should be complete. Run (you should change `upstream` to whatever remote contains `idaholab/moose`)
 
